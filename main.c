@@ -13,10 +13,18 @@ int main(void)
     int size = (int)fread(buf, sizeof(unsigned char), 1024, fp);
     fclose(fp);
 
-    int idx;
-    if (scanf("%d", &idx) != 1) return 0;
+    int in;
+    if (scanf("%d", &in) != 1) return 0;
 
-    /* TODO: 0 <= idx && idx < size なら %02x で出力、範囲外なら NG を出力 */
+    if (0 <= in && in < size)
+    {
+        unsigned char out = buf[in];
+        printf("%02x\n", out);
+    }
+    else
+    {
+        printf("NG\n");
+    }
 
     return 0;
 }
